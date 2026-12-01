@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aryan's BizHub - Student Attendance System</title>
-   <!-- Favicon Photo / Logo in Head -->
-  <link rel="icon" type="image/png" href="bizhr.png">
+    <title>Aryan's BizHub - HR Attendance Portal</title>
+    <link rel="icon" type="image/png" href="bizhr.png">
     <style>
         :root {
             --bg-color: #0f172a;
             --card-bg: rgba(30, 41, 59, 0.7);
+            --auth-card-bg: #1e293b;
             --border-color: rgba(255, 255, 255, 0.1);
+            --auth-border: #334155;
             --primary: #38bdf8;
             --primary-hover: #0284c7;
+            --auth-btn: #2563eb;
+            --auth-btn-hover: #1d4ed8;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --present: #22c55e;
@@ -36,9 +39,118 @@
             justify-content: center;
         }
 
+        /* --- Auth Overlays --- */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 9999;
+        }
+
+        .auth-card {
+            background: var(--auth-card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: #ffffff;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid var(--auth-border);
+        }
+
+        .auth-card h2 {
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .auth-card p.subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--auth-border);
+            background: var(--bg-color);
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .password-wrapper input {
+            padding-right: 60px;
+        }
+
+        .input-group input:focus {
+            border-color: var(--auth-btn);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: #ffffff;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 6px;
+            border: none;
+            background: var(--auth-btn);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .auth-submit-btn:hover {
+            background: var(--auth-btn-hover);
+        }
+
+        .error-msg {
+            color: var(--absent);
+            margin-top: 14px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* --- Main Attendance Portal --- */
         .container {
             width: 100%;
             max-width: 900px;
+            display: none; /* Hidden until unlocked */
         }
 
         .header {
@@ -49,17 +161,44 @@
             border: 1px solid var(--border-color);
             padding: 1.5rem;
             border-radius: 16px;
+            position: relative;
         }
 
         .header h1 {
             color: var(--primary);
             font-size: 1.8rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .header p {
             color: var(--text-muted);
             font-size: 0.95rem;
+        }
+
+        .user-badge {
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.5);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lock-btn {
+            background: transparent;
+            border: none;
+            color: var(--absent);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .lock-btn:hover {
+            text-decoration: underline;
         }
 
         .controls {
@@ -75,6 +214,12 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
         }
 
         input[type="date"] {
@@ -99,6 +244,17 @@
 
         .btn:hover {
             background: var(--primary-hover);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(56, 189, 248, 0.28);
             color: #fff;
         }
 
@@ -162,7 +318,7 @@
         }
 
         .btn-submit {
-            background: #22c55e;
+            background: var(--present);
             color: #fff;
             padding: 0.8rem 2rem;
             font-size: 1rem;
@@ -170,6 +326,11 @@
 
         .btn-submit:hover {
             background: #16a34a;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .status-msg {
@@ -187,163 +348,310 @@
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <h1>Aryan's BizHub</h1>
-        <p>E-Cell Attendance Management System</p>
-    </div>
+    <!-- Step 1: Username Overlay -->
+    <div id="username-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <h2>Access Restricted</h2>
+            <p class="subtitle">Is page ko access karne ke liye username enter karein:</p>
 
-    <div class="controls">
-        <div class="date-picker-group">
-            <label for="attendance-date">Session Date:</label>
-            <input type="date" id="attendance-date">
+            <form class="input-group" onsubmit="checkUsername(event)">
+                <input
+                    type="text"
+                    id="site-username"
+                    placeholder="Enter Username"
+                    autocomplete="username"
+                    required
+                />
+                <button type="submit" class="auth-submit-btn">Continue</button>
+            </form>
+
+            <p id="username-error" class="error-msg"></p>
         </div>
-        <button class="btn" onclick="fetchStudents()">🔄 Refresh Student List</button>
     </div>
 
-    <div class="card">
-        <form id="attendance-form">
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Student Name</th>
-                        <th>Course</th>
-                        <th>Status</th>
-                        <th>Remarks</th>
-                    </tr>
-                </thead>
-                <tbody id="student-table-body">
-                    <tr>
-                        <td colspan="5" class="loading">Fetching student roster from Google Sheets...</td>
-                    </tr>
-                </tbody>
-            </table>
+    <!-- Step 2: Password Overlay -->
+    <div id="password-overlay" class="auth-overlay" style="display: none;">
+        <div class="auth-card">
+            <h2>Access Restricted</h2>
+            <p class="subtitle">Is page ko access karne ke liye password enter karein:</p>
 
-            <div class="submit-btn-container">
-                <button type="submit" class="btn btn-submit" id="submit-btn">Submit Attendance</button>
+            <form class="input-group" onsubmit="checkPassword(event)">
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="site-password"
+                        placeholder="Enter Password"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <button
+                        type="button"
+                        id="toggle-password-btn"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                    >
+                        Show
+                    </button>
+                </div>
+                <button type="submit" class="auth-submit-btn">Unlock</button>
+            </form>
+
+            <p id="password-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Step 3: Attendance Portal -->
+    <div class="container" id="main-portal">
+        <div class="header">
+            <h1>Aryan's BizHub</h1>
+            <p>E-Cell Attendance Management System</p>
+            <div class="user-badge">
+                <span>Logged in as: <strong id="logged-user-display"></strong></span>
+                <span>|</span>
+                <button type="button" class="lock-btn" onclick="lockPortal()">Lock Portal</button>
             </div>
-        </form>
-        <div id="response-msg" class="status-msg"></div>
+        </div>
+
+        <div class="controls">
+            <div class="date-picker-group">
+                <label for="attendance-date">Session Date:</label>
+                <input type="date" id="attendance-date">
+            </div>
+            <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" onclick="markAllPresent()">✅ Mark All Present</button>
+                <button type="button" class="btn" onclick="fetchStudents()">🔄 Refresh Student List</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <form id="attendance-form">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body">
+                        <tr>
+                            <td colspan="5" class="loading">Fetching student roster from Google Sheets...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="submit-btn-container">
+                    <button type="submit" class="btn btn-submit" id="submit-btn">Submit Attendance</button>
+                </div>
+            </form>
+            <div id="response-msg" class="status-msg"></div>
+        </div>
     </div>
-</div>
 
-<script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweuEbie2bPOIkctGcXdDq0ozwV2ltAlIxbwH1CMF9PmO49oEqi6PfBhmelgVGc2zN-/exec";
+    <script>
+        // --- Authentication Configuration ---
+        const ALLOWED_USERNAMES = [
+            "Akshat NJ",
+            "Ishita M",
+            "Shubhangi M",
+            "Bhavika L",
+            "Hemant V",
+            "Kajal L",
+            "Anshika C"
+        ];
+        const CORRECT_PASSWORD = "myclubpassword";
 
-    document.getElementById('attendance-date').valueAsDate = new Date();
+        // --- Google Apps Script Endpoint ---
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweuEbie2bPOIkctGcXdDq0ozwV2ltAlIxbwH1CMF9PmO49oEqi6PfBhmelgVGc2zN-/exec";
 
-    let studentData = [];
+        let authenticatedUser = "";
+        let studentData = [];
 
-    async function fetchStudents() {
-        const tbody = document.getElementById('student-table-body');
-        tbody.innerHTML = `<tr><td colspan="5" class="loading">Loading student roster...</td></tr>`;
+        document.getElementById('attendance-date').valueAsDate = new Date();
 
-        try {
-            const response = await fetch(SCRIPT_URL);
-            const data = await response.json();
+        function checkUsername(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById("site-username");
+            const errorMsg = document.getElementById("username-error");
+            const usernameOverlay = document.getElementById("username-overlay");
+            const passwordOverlay = document.getElementById("password-overlay");
+            const passwordInput = document.getElementById("site-password");
 
-            if (data.status === "success") {
-                studentData = data.students;
-                renderStudents(data.students);
+            const inputUser = input.value.trim();
+            const matchedUser = ALLOWED_USERNAMES.find(
+                (name) => name.toLowerCase() === inputUser.toLowerCase()
+            );
+
+            if (matchedUser) {
+                authenticatedUser = matchedUser;
+                errorMsg.innerText = "";
+                usernameOverlay.style.display = "none";
+                passwordOverlay.style.display = "flex";
+                passwordInput.focus();
             } else {
-                tbody.innerHTML = `<tr><td colspan="5" class="loading">Failed to load students.</td></tr>`;
+                errorMsg.innerText = "Access Denied! Invalid username.";
             }
-        } catch (error) {
-            console.error('Error:', error);
-            tbody.innerHTML = `<tr><td colspan="5" class="loading">Error fetching data from Google Sheets. Ensure Web App URL is accessible.</td></tr>`;
-        }
-    }
-
-    function renderStudents(students) {
-        const tbody = document.getElementById('student-table-body');
-        tbody.innerHTML = "";
-
-        if (students.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" class="loading">No students found in Google Sheet.</td></tr>`;
-            return;
         }
 
-        students.forEach((student, index) => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${index + 1}</td>
-                <td><strong>${student.name}</strong></td>
-                <td>${student.department || student.course || 'N/A'}</td>
-                <td>
-                    <div class="status-options">
-                        <label class="status-label present">
-                            <input type="radio" name="status-${index}" value="Present" checked> Present
-                        </label>
-                        <label class="status-label absent">
-                            <input type="radio" name="status-${index}" value="Absent"> Absent
-                        </label>
-                        <label class="status-label late">
-                            <input type="radio" name="status-${index}" value="Late"> Late
-                        </label>
-                    </div>
-                </td>
-                <td>
-                    <input type="text" class="remarks-input" name="remarks-${index}" placeholder="Optional note">
-                </td>
-            `;
-            tbody.appendChild(row);
-        });
-    }
+        function togglePassword() {
+            const passwordInput = document.getElementById("site-password");
+            const toggleBtn = document.getElementById("toggle-password-btn");
 
-    document.getElementById('attendance-form').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        
-        const submitBtn = document.getElementById('submit-btn');
-        const msgDiv = document.getElementById('response-msg');
-        const date = document.getElementById('attendance-date').value;
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleBtn.innerText = "Hide";
+            } else {
+                passwordInput.type = "password";
+                toggleBtn.innerText = "Show";
+            }
+        }
 
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Submitting...";
-        msgDiv.innerText = "";
+        function checkPassword(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById("site-password");
+            const errorMsg = document.getElementById("password-error");
 
-        const records = studentData.map((student, index) => {
-            const statusVal = document.querySelector(`input[name="status-${index}"]:checked`).value;
-            const remarkVal = document.querySelector(`input[name="remarks-${index}"]`).value;
-            return {
-                name: student.name,
-                department: student.department || student.course || '',
-                status: statusVal,
-                remarks: remarkVal
-            };
-        });
+            if (input.value === CORRECT_PASSWORD) {
+                errorMsg.innerText = "";
+                document.getElementById("password-overlay").style.display = "none";
+                document.getElementById("logged-user-display").innerText = authenticatedUser;
+                document.getElementById("main-portal").style.display = "block";
+                fetchStudents();
+            } else {
+                errorMsg.innerText = "Incorrect Password! Try again.";
+            }
+        }
 
-        const payload = {
-            date: date,
-            records: records
-        };
+        function lockPortal() {
+            authenticatedUser = "";
+            document.getElementById("site-username").value = "";
+            document.getElementById("site-password").value = "";
+            document.getElementById("main-portal").style.display = "none";
+            document.getElementById("password-overlay").style.display = "none";
+            document.getElementById("username-overlay").style.display = "flex";
+            document.getElementById("site-username").focus();
+        }
 
-        try {
-            const response = await fetch(SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify(payload)
+        // --- Attendance Functions ---
+        async function fetchStudents() {
+            const tbody = document.getElementById('student-table-body');
+            tbody.innerHTML = `<tr><td colspan="5" class="loading">Loading student roster...</td></tr>`;
+
+            try {
+                const response = await fetch(SCRIPT_URL);
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    studentData = data.students;
+                    renderStudents(data.students);
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="5" class="loading">Failed to load students.</td></tr>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                tbody.innerHTML = `<tr><td colspan="5" class="loading">Error fetching data from Google Sheets. Ensure Web App URL is accessible.</td></tr>`;
+            }
+        }
+
+        function renderStudents(students) {
+            const tbody = document.getElementById('student-table-body');
+            tbody.innerHTML = "";
+
+            if (!students || students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="loading">No students found in Google Sheet.</td></tr>`;
+                return;
+            }
+
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${student.name}</strong></td>
+                    <td>${student.department || student.course || 'N/A'}</td>
+                    <td>
+                        <div class="status-options">
+                            <label class="status-label present">
+                                <input type="radio" name="status-${index}" value="Present" checked> Present
+                            </label>
+                            <label class="status-label absent">
+                                <input type="radio" name="status-${index}" value="Absent"> Absent
+                            </label>
+                            <label class="status-label late">
+                                <input type="radio" name="status-${index}" value="Late"> Late
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <input type="text" class="remarks-input" name="remarks-${index}" placeholder="Optional note">
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function markAllPresent() {
+            studentData.forEach((_, index) => {
+                const presentRadio = document.querySelector(`input[name="status-${index}"][value="Present"]`);
+                if (presentRadio) presentRadio.checked = true;
+            });
+        }
+
+        document.getElementById('attendance-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            if (studentData.length === 0) return;
+
+            const submitBtn = document.getElementById('submit-btn');
+            const msgDiv = document.getElementById('response-msg');
+            const date = document.getElementById('attendance-date').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+            msgDiv.innerText = "";
+
+            const records = studentData.map((student, index) => {
+                const statusVal = document.querySelector(`input[name="status-${index}"]:checked`).value;
+                const remarkVal = document.querySelector(`input[name="remarks-${index}"]`).value;
+                return {
+                    name: student.name,
+                    department: student.department || student.course || '',
+                    status: statusVal,
+                    remarks: remarkVal
+                };
             });
 
-            const result = await response.json();
-            if (result.status === "success") {
-                msgDiv.style.color = "#22c55e";
-                msgDiv.innerText = "✅ Attendance recorded successfully in Google Sheets!";
-            } else {
-                msgDiv.style.color = "#ef4444";
-                msgDiv.innerText = "❌ Error: " + result.message;
-            }
-        } catch (error) {
-            console.error("Submission Error:", error);
-            msgDiv.style.color = "#22c55e";
-            msgDiv.innerText = "✅ Attendance data submitted to Google Sheets!";
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerText = "Submit Attendance";
-        }
-    });
+            const payload = {
+                date: date,
+                markedBy: authenticatedUser,
+                records: records
+            };
 
-    fetchStudents();
-</script>
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.status === "success") {
+                    msgDiv.style.color = "#22c55e";
+                    msgDiv.innerText = "✅ Attendance recorded successfully in Google Sheets!";
+                } else {
+                    msgDiv.style.color = "#ef4444";
+                    msgDiv.innerText = "❌ Error: " + (result.message || "Submission failed.");
+                }
+            } catch (error) {
+                console.error("Submission Error:", error);
+                msgDiv.style.color = "#ef4444";
+                msgDiv.innerText = "❌ Network error while submitting attendance. Please check your connection and try again.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Attendance";
+            }
+        });
+    </script>
 </body>
 </html>
