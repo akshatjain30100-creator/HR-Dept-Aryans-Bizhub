@@ -121,60 +121,6 @@
       transform: translateY(-1px);
       letter-spacing: 0.02em;
     }
-
-    /* Floating Action Stack (Bottom-Right) */
-    .fab-stack {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .fab-ball {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      text-decoration: none;
-      border: 1.5px solid rgba(59, 130, 246, 0.45);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .fab-ball:hover,
-    .fab-ball:focus-visible {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 14px 28px rgba(59, 130, 246, 0.35);
-      border-color: rgba(96, 165, 250, 0.9);
-      outline: none;
-    }
-
-    .fab-ig {
-      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-    }
-
-    .fab-mail {
-      background: #ea4335;
-    }
-
-    @media (max-width: 600px) {
-      .fab-stack {
-        right: 14px;
-        bottom: 14px;
-        gap: 10px;
-      }
-      .fab-ball {
-        width: 48px;
-        height: 48px;
-      }
-    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
@@ -185,13 +131,11 @@
 
     <!-- LEFT: Mobile Menu Button & Brand Logo -->
     <div class="flex items-center space-x-4">
-      <!-- Mobile Menu Toggle Button -->
       <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg bg-slate-800 border border-slate-700">
         <i class="fa-solid fa-bars text-lg"></i>
       </button>
 
       <div class="flex items-center space-x-3">
-        <!-- Official Logo Image -->
         <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center overflow-hidden shadow-lg shadow-blue-500/20 p-1">
           <img src="bizhr.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
         </div>
@@ -248,15 +192,13 @@
       </nav>
     </div>
 
-    <div class="pt-6 border-t border-slate-800">
+    <div class="pt-6 border-t border-slate-800 space-y-3">
       <a href="docx.html" class="mobile-link w-full flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-yellow-600 hover:bg-yellow-500 shadow-lg shadow-yellow-600/30 transition">
         Secure
       </a>
-      <br>
       <a href="proxy.html" class="mobile-link w-full flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-green-600 hover:bg-green-500 shadow-lg shadow-green-600/30 transition">
         Proxy
       </a>
-      <br>
       <a href="#connect" id="mobileConnectBtn" class="w-full flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition">
         Connect
       </a>
@@ -428,7 +370,6 @@
     </div>
 
     <div id="hrTeamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
       <!-- 1. Akshat Nahar Jain -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-blue-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-blue-500/40 shadow-lg shadow-blue-500/20">
@@ -442,8 +383,8 @@
       </div>
 
       <!-- 2. Ishita Maheshwari -->
-      <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-cyan-500/50 hover:border-blue-500/50 relative">
-        <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20 border-blue-500/40 shadow-lg shadow-blue-500/20">
+      <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-cyan-500/50 relative">
+        <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20">
           <img src="ishita.jpeg" alt="Ishita Maheshwari" class="w-full h-full object-cover">
         </div>
         <h3 class="text-lg font-bold text-white">Ishita Maheshwari</h3>
@@ -673,35 +614,38 @@
   <p>© 2026 Aryan's BizHub — Human Resources Department. All rights reserved.</p>
 </footer>
 
-<!-- Floating Action Stack (Bottom-Right) -->
-<div class="fab-stack" aria-label="Quick contact links">
-  <!-- 1) Instagram -->
+<!-- FLOATING ACTION STACK (Right Side Corner: 2 Stacked Balls) -->
+<div id="floatingStack" class="fixed bottom-6 right-5 z-50 flex flex-col-reverse items-center gap-3.5 select-none">
+  <!-- 2. Gmail (Smart Mobile App / Desktop Web Routing) -->
   <a
-    class="fab-ball fab-ig"
-    href="https://www.instagram.com/aryans_bizhub/"
+    id="gmailFloatBtn"
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=hrdeptbizhubaryan@gmail.com&su=HR%20Department%20Inquiry%20-%20Aryan%27s%20BizHub"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Instagram"
-    title="Instagram"
+    aria-label="Email HR Department"
+    title="Gmail: hrdeptbizhubaryan@gmail.com"
+    class="group relative w-14 h-14 rounded-full bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-xl shadow-rose-600/35 border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
   >
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
-      <circle cx="12" cy="12" r="4"></circle>
-      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
-    </svg>
+    <i class="fa-solid fa-envelope text-xl"></i>
+    <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-900 text-slate-100 text-xs font-medium border border-slate-700 shadow-lg">
+      Gmail (HR)
+    </span>
   </a>
 
-  <!-- 2) Gmail -->
+  <!-- 1. Instagram -->
   <a
-    class="fab-ball fab-mail"
-    href="mailto:hr.aryansbizhub@gmail.com?subject=HR%20Inquiry%20-%20Aryan%27s%20BizHub"
-    aria-label="Gmail"
-    title="Gmail"
+    id="instaFloatBtn"
+    href="https://www.instagram.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Aryan's BizHub Instagram"
+    title="Instagram"
+    class="group relative w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white shadow-xl shadow-pink-600/35 border border-white/20 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
   >
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-      <polyline points="3 7 12 13 21 7"></polyline>
-    </svg>
+    <i class="fa-brands fa-instagram text-2xl"></i>
+    <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-900 text-slate-100 text-xs font-medium border border-slate-700 shadow-lg">
+      Instagram
+    </span>
   </a>
 </div>
 
@@ -843,6 +787,21 @@
 
   document.addEventListener('DOMContentLoaded', loadJobs);
 
+  // Non-blocking toast helper for form feedback
+  function showFormToast(message, isError = false) {
+    const existing = document.getElementById('hrFormToast');
+    if (existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.id = 'hrFormToast';
+    toast.className = `mt-4 px-4 py-3 rounded-xl text-sm font-medium border ${
+      isError
+        ? 'bg-rose-950/80 border-rose-500/50 text-rose-200'
+        : 'bg-emerald-950/80 border-emerald-500/50 text-emerald-200'
+    }`;
+    toast.textContent = message;
+    document.getElementById('hrConnectForm').appendChild(toast);
+  }
+
   document.getElementById('hrConnectForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const btn = document.getElementById('submitBtn');
@@ -863,16 +822,46 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(() => {
-      alert('Inquiry submitted successfully!');
+      showFormToast('Inquiry submitted successfully!', false);
       this.reset();
       btn.disabled = false;
       btn.innerText = "Submit Inquiry";
-    }).catch(err => {
-      alert('Error submitting inquiry.');
+    }).catch(() => {
+      showFormToast('Error submitting inquiry.', true);
       btn.disabled = false;
       btn.innerText = "Submit Inquiry";
     });
   });
+
+  // Floating Stack: Smart Gmail Routing Only (Mobile App / Desktop Web)
+  (function () {
+    const HR_EMAIL = "hrdeptbizhubaryan@gmail.com";
+    const gmailBtn = document.getElementById("gmailFloatBtn");
+    const subject = encodeURIComponent("HR Department Inquiry - Aryan's BizHub");
+    const body = encodeURIComponent("Hello HR Team,\n\n");
+
+    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+      || (window.matchMedia && window.matchMedia("(max-width: 768px)").matches && "ontouchstart" in window);
+
+    if (gmailBtn) {
+      if (isMobile) {
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        gmailBtn.href = isAndroid
+          ? `intent://co?to=${encodeURIComponent(HR_EMAIL)}&su=${subject}&body=${body}#Intent;scheme=mailto;package=com.google.android.gm;end`
+          : `googlegmail:///co?to=${encodeURIComponent(HR_EMAIL)}&subject=${subject}&body=${body}`;
+        gmailBtn.removeAttribute("target");
+
+        gmailBtn.addEventListener("click", function () {
+          setTimeout(() => {
+            window.location.href = `mailto:${HR_EMAIL}?subject=${subject}&body=${body}`;
+          }, 600);
+        });
+      } else {
+        gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(HR_EMAIL)}&su=${subject}&body=${body}`;
+        gmailBtn.target = "_blank";
+      }
+    }
+  })();
 </script>
 </body>
 </html>
