@@ -121,6 +121,60 @@
       transform: translateY(-1px);
       letter-spacing: 0.02em;
     }
+
+    /* Floating Action Stack (Bottom-Right) */
+    .fab-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .fab-ball {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fab-ball:hover,
+    .fab-ball:focus-visible {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 28px rgba(59, 130, 246, 0.35);
+      border-color: rgba(96, 165, 250, 0.9);
+      outline: none;
+    }
+
+    .fab-ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .fab-mail {
+      background: #ea4335;
+    }
+
+    @media (max-width: 600px) {
+      .fab-stack {
+        right: 14px;
+        bottom: 14px;
+        gap: 10px;
+      }
+      .fab-ball {
+        width: 48px;
+        height: 48px;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
@@ -156,7 +210,7 @@
       <a href="#team" class="hover:text-blue-400 transition">HR Team</a>
       <a href="#careers" class="hover:text-blue-400 transition">Open Roles</a>
     </nav>
-    
+
     <div class="flex items-center space-x-4">
       <a href="docx.html" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-yellow-600 hover:bg-yellow-500 shadow-lg shadow-yellow-600/30 transition transform hover:-translate-y-0.5">
         Secure
@@ -387,7 +441,7 @@
         </a>
       </div>
 
-     <!-- 2. Ishita Maheshwari -->
+      <!-- 2. Ishita Maheshwari -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-cyan-500/50 hover:border-blue-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20 border-blue-500/40 shadow-lg shadow-blue-500/20">
           <img src="ishita.jpeg" alt="Ishita Maheshwari" class="w-full h-full object-cover">
@@ -400,7 +454,7 @@
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
-      
+
       <!-- 3. Shubhangi Mandoria -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-cyan-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20">
@@ -413,7 +467,7 @@
         </a>
       </div>
 
-      <!-- 4.Hemant Vatwani-->
+      <!-- 4. Hemant Vatwani -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-purple-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-purple-500/40 shadow-lg shadow-purple-500/20">
           <img src="hemant.jpeg" alt="Hemant Vatwani" class="w-full h-full object-cover">
@@ -424,9 +478,8 @@
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
-      
-      
-            <!-- 5. Bhavika Lilwani -->
+
+      <!-- 5. Bhavika Lilwani -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-purple-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-purple-500/40 shadow-lg shadow-purple-500/20">
           <img src="bhavika.jpeg" alt="Bhavika Lilwani" class="w-full h-full object-cover">
@@ -438,18 +491,18 @@
         </a>
       </div>
 
-     <!-- 6. Karn Singh  Sisodiya-->
+      <!-- 6. Karn Singh Sisodiya -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-purple-500/50 relative">
-        <<div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-purple-500/40 shadow-lg shadow-purple-500/20">
-          <img src="karn.jpeg" alt="Karn Singh  Sisodiya" class="w-full h-full object-cover">
+        <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-purple-500/40 shadow-lg shadow-purple-500/20">
+          <img src="karn.jpeg" alt="Karn Singh Sisodiya" class="w-full h-full object-cover">
         </div>
-        <h3 class="text-lg font-bold text-white">Karn Singh  Sisodiya</h3>
+        <h3 class="text-lg font-bold text-white">Karn Singh Sisodiya</h3>
         <p class="team-role text-sm text-purple-400 font-medium mt-1">HR Analyst</p>
-        <a href="www.google.com" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
+        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
-      
+
       <!-- 7. Manan Gupta -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-green-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-green-500/40 shadow-lg shadow-green-500/20">
@@ -461,7 +514,6 @@
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
-
 
       <!-- 8. Apoorva Bhattacharya -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-green-500/50 relative">
@@ -502,23 +554,23 @@
       <!-- 11. Kajal Longani -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-indigo-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-indigo-500/40 shadow-lg shadow-indigo-500/20">
-          <img src="kajal.jpeg" alt=" Kajal Longani" class="w-full h-full object-cover">
+          <img src="kajal.jpeg" alt="Kajal Longani" class="w-full h-full object-cover">
         </div>
-        <h3 class="text-lg font-bold text-white"> Kajal Longani</h3>
+        <h3 class="text-lg font-bold text-white">Kajal Longani</h3>
         <p class="team-role text-sm text-indigo-400 font-medium mt-1">HR Associate</p>
         <a href="https://www.linkedin.com/in/kajal-longani-0798aa444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bp7CIuymoSC6rvORHGCLL8A%3D%3D" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
 
-      <!-- 12. Anshika Chhatwani  -->
+      <!-- 12. Anshika Chhatwani -->
       <div class="team-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center group hover:border-indigo-500/50 relative">
         <div class="team-avatar w-28 h-28 rounded-full mx-auto overflow-hidden mb-5 border-2 border-indigo-500/40 shadow-lg shadow-indigo-500/20">
           <img src="anshika.jpeg" alt="Anshika Chhatwani" class="w-full h-full object-cover">
         </div>
         <h3 class="text-lg font-bold text-white">Anshika Chhatwani</h3>
         <p class="team-role text-sm text-indigo-400 font-medium mt-1">HR Associate</p>
-        <a href="https://www.linkedin.com/in/anshika-chhatwani-583764428/" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
+        <a href="https://www.linkedin.com/in/anshika-chhatwani-583764428/" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
@@ -544,9 +596,6 @@
         <p class="team-role text-sm text-pink-400 font-medium mt-1">HR Assistant</p>
         <a href="https://www.linkedin.com/in/manisha-rajwani-a35764428/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bbql%2Fh50yTwCP%2F9MsRlPX0w%3D%3D" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 text-blue-400 hover:text-blue-300 text-xl transition transform hover:scale-125 hover:rotate-6">
           <i class="fa-brands fa-linkedin"></i>
-        </a>
-      </div>
-      
         </a>
       </div>
     </div>
@@ -623,6 +672,38 @@
 <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-xs text-slate-500">
   <p>© 2026 Aryan's BizHub — Human Resources Department. All rights reserved.</p>
 </footer>
+
+<!-- Floating Action Stack (Bottom-Right) -->
+<div class="fab-stack" aria-label="Quick contact links">
+  <!-- 1) Instagram -->
+  <a
+    class="fab-ball fab-ig"
+    href="https://www.instagram.com/aryans_bizhub/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    title="Instagram"
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+      <circle cx="12" cy="12" r="4"></circle>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+    </svg>
+  </a>
+
+  <!-- 2) Gmail -->
+  <a
+    class="fab-ball fab-mail"
+    href="mailto:hr.aryansbizhub@gmail.com?subject=HR%20Inquiry%20-%20Aryan%27s%20BizHub"
+    aria-label="Gmail"
+    title="Gmail"
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <polyline points="3 7 12 13 21 7"></polyline>
+    </svg>
+  </a>
+</div>
 
 <!-- JAVASCRIPT -->
 <script>
